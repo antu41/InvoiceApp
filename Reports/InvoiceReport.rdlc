@@ -1,0 +1,711 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition"
+        xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+
+	<Body>
+		<ReportItems>
+
+			<!-- Header Background Rectangle -->
+			<Rectangle Name="rectHeader">
+				<ReportItems>
+					<Textbox Name="txtTitle">
+						<Paragraphs>
+							<Paragraph>
+								<TextRuns>
+									<TextRun>
+										<Value>INVOICE</Value>
+										<Style>
+											<FontSize>24pt</FontSize>
+											<FontWeight>Bold</FontWeight>
+											<Color>White</Color>
+										</Style>
+									</TextRun>
+								</TextRuns>
+								<Style>
+									<TextAlign>Left</TextAlign>
+								</Style>
+							</Paragraph>
+						</Paragraphs>
+						<Style>
+							<PaddingLeft>15pt</PaddingLeft>
+							<PaddingTop>12pt</PaddingTop>
+						</Style>
+						<Top>0in</Top>
+						<Left>0in</Left>
+						<Height>0.6in</Height>
+						<Width>6.5in</Width>
+					</Textbox>
+				</ReportItems>
+				<Style>
+					<BackgroundColor>#2C3E50</BackgroundColor>
+				</Style>
+				<Top>0in</Top>
+				<Left>0in</Left>
+				<Height>0.6in</Height>
+				<Width>6.5in</Width>
+			</Rectangle>
+
+			<!-- Customer Info Box -->
+			<Rectangle Name="rectCustomer">
+				<ReportItems>
+					<Textbox Name="txtCustomerLabel">
+						<Paragraphs>
+							<Paragraph>
+								<TextRuns>
+									<TextRun>
+										<Value>BILL TO:</Value>
+										<Style>
+											<FontSize>9pt</FontSize>
+											<FontWeight>Bold</FontWeight>
+											<Color>#2C3E50</Color>
+										</Style>
+									</TextRun>
+								</TextRuns>
+							</Paragraph>
+						</Paragraphs>
+						<Top>0in</Top>
+						<Left>0in</Left>
+						<Height>0.2in</Height>
+						<Width>3in</Width>
+					</Textbox>
+
+					<Textbox Name="txtCustomer">
+						<Paragraphs>
+							<Paragraph>
+								<TextRuns>
+									<TextRun>
+										<Value>=First(Fields!CustomerName.Value)</Value>
+										<Style>
+											<FontSize>11pt</FontSize>
+											<FontWeight>Bold</FontWeight>
+										</Style>
+									</TextRun>
+								</TextRuns>
+							</Paragraph>
+							<Paragraph>
+								<TextRuns>
+									<TextRun>
+										<Value>=First(Fields!Email.Value)</Value>
+										<Style>
+											<FontSize>9pt</FontSize>
+											<Color>#555555</Color>
+										</Style>
+									</TextRun>
+								</TextRuns>
+							</Paragraph>
+							<Paragraph>
+								<TextRuns>
+									<TextRun>
+										<Value>=IIf(IsNothing(First(Fields!Phone.Value)), "", First(Fields!Phone.Value))</Value>
+										<Style>
+											<FontSize>9pt</FontSize>
+											<Color>#555555</Color>
+										</Style>
+									</TextRun>
+								</TextRuns>
+							</Paragraph>
+							<Paragraph>
+								<TextRuns>
+									<TextRun>
+										<Value>=IIf(IsNothing(First(Fields!Address.Value)), "", First(Fields!Address.Value))</Value>
+										<Style>
+											<FontSize>9pt</FontSize>
+											<Color>#555555</Color>
+										</Style>
+									</TextRun>
+								</TextRuns>
+							</Paragraph>
+						</Paragraphs>
+						<Top>0.2in</Top>
+						<Left>0in</Left>
+						<Height>0.8in</Height>
+						<Width>3in</Width>
+					</Textbox>
+				</ReportItems>
+				<Style>
+					<Border>
+						<Style>Solid</Style>
+						<Color>#E0E0E0</Color>
+						<Width>1pt</Width>
+					</Border>
+					<BackgroundColor>#F9F9F9</BackgroundColor>
+					<PaddingLeft>10pt</PaddingLeft>
+					<PaddingRight>10pt</PaddingRight>
+					<PaddingTop>10pt</PaddingTop>
+					<PaddingBottom>10pt</PaddingBottom>
+				</Style>
+				<Top>0.75in</Top>
+				<Left>0in</Left>
+				<Height>1.2in</Height>
+				<Width>3.2in</Width>
+			</Rectangle>
+
+			<!-- Invoice Details Box -->
+			<Rectangle Name="rectInvoiceDetails">
+				<ReportItems>
+					<Textbox Name="txtInvoiceLabel">
+						<Paragraphs>
+							<Paragraph>
+								<TextRuns>
+									<TextRun>
+										<Value>INVOICE DETAILS</Value>
+										<Style>
+											<FontSize>9pt</FontSize>
+											<FontWeight>Bold</FontWeight>
+											<Color>#2C3E50</Color>
+										</Style>
+									</TextRun>
+								</TextRuns>
+							</Paragraph>
+						</Paragraphs>
+						<Top>0in</Top>
+						<Left>0in</Left>
+						<Height>0.2in</Height>
+						<Width>3in</Width>
+					</Textbox>
+
+					<Textbox Name="txtDateLabel">
+						<Paragraphs>
+							<Paragraph>
+								<TextRuns>
+									<TextRun>
+										<Value>Invoice Date:</Value>
+										<Style>
+											<FontSize>9pt</FontSize>
+											<FontWeight>Bold</FontWeight>
+										</Style>
+									</TextRun>
+								</TextRuns>
+							</Paragraph>
+						</Paragraphs>
+						<Top>0.3in</Top>
+						<Left>0in</Left>
+						<Height>0.2in</Height>
+						<Width>1.2in</Width>
+					</Textbox>
+
+					<Textbox Name="txtDate">
+						<Paragraphs>
+							<Paragraph>
+								<TextRuns>
+									<TextRun>
+										<Value>=Format(First(Fields!InvoiceDate.Value), "dd MMM yyyy")</Value>
+										<Style>
+											<FontSize>9pt</FontSize>
+										</Style>
+									</TextRun>
+								</TextRuns>
+							</Paragraph>
+						</Paragraphs>
+						<Top>0.3in</Top>
+						<Left>1.2in</Left>
+						<Height>0.2in</Height>
+						<Width>1.8in</Width>
+					</Textbox>
+
+					<Rectangle Name="rectTotalBg">
+						<ReportItems>
+							<Textbox Name="txtTotalLabel">
+								<Paragraphs>
+									<Paragraph>
+										<TextRuns>
+											<TextRun>
+												<Value>TOTAL AMOUNT</Value>
+												<Style>
+													<FontSize>9pt</FontSize>
+													<FontWeight>Bold</FontWeight>
+													<Color>White</Color>
+												</Style>
+											</TextRun>
+										</TextRuns>
+									</Paragraph>
+								</Paragraphs>
+								<Top>0in</Top>
+								<Left>0in</Left>
+								<Height>0.2in</Height>
+								<Width>3in</Width>
+							</Textbox>
+
+							<Textbox Name="txtTotal">
+								<Paragraphs>
+									<Paragraph>
+										<TextRuns>
+											<TextRun>
+												<Value>="৳ " + Format(First(Fields!Total.Value), "#,##0.00")</Value>
+												<Style>
+													<FontSize>16pt</FontSize>
+													<FontWeight>Bold</FontWeight>
+													<Color>White</Color>
+												</Style>
+											</TextRun>
+										</TextRuns>
+									</Paragraph>
+								</Paragraphs>
+								<Top>0.2in</Top>
+								<Left>0in</Left>
+								<Height>0.35in</Height>
+								<Width>3in</Width>
+							</Textbox>
+						</ReportItems>
+						<Style>
+							<BackgroundColor>#27AE60</BackgroundColor>
+							<PaddingLeft>10pt</PaddingLeft>
+							<PaddingTop>8pt</PaddingTop>
+						</Style>
+						<Top>0.55in</Top>
+						<Left>0in</Left>
+						<Height>0.55in</Height>
+						<Width>3in</Width>
+					</Rectangle>
+				</ReportItems>
+				<Style>
+					<Border>
+						<Style>Solid</Style>
+						<Color>#E0E0E0</Color>
+						<Width>1pt</Width>
+					</Border>
+					<BackgroundColor>#F9F9F9</BackgroundColor>
+					<PaddingLeft>10pt</PaddingLeft>
+					<PaddingRight>10pt</PaddingRight>
+					<PaddingTop>10pt</PaddingTop>
+					<PaddingBottom>10pt</PaddingBottom>
+				</Style>
+				<Top>0.75in</Top>
+				<Left>3.3in</Left>
+				<Height>1.2in</Height>
+				<Width>3.2in</Width>
+			</Rectangle>
+
+			<!-- Items Label -->
+			<Textbox Name="txtItemsLabel">
+				<Paragraphs>
+					<Paragraph>
+						<TextRuns>
+							<TextRun>
+								<Value>ITEMS</Value>
+								<Style>
+									<FontSize>11pt</FontSize>
+									<FontWeight>Bold</FontWeight>
+									<Color>#2C3E50</Color>
+								</Style>
+							</TextRun>
+						</TextRuns>
+					</Paragraph>
+				</Paragraphs>
+				<Top>2.1in</Top>
+				<Left>0in</Left>
+				<Height>0.25in</Height>
+				<Width>6.5in</Width>
+			</Textbox>
+
+			<!-- Tablix -->
+			<Tablix Name="Tablix1">
+				<TablixBody>
+					<TablixColumns>
+						<TablixColumn>
+							<Width>2.8in</Width>
+						</TablixColumn>
+						<TablixColumn>
+							<Width>1in</Width>
+						</TablixColumn>
+						<TablixColumn>
+							<Width>1.3in</Width>
+						</TablixColumn>
+						<TablixColumn>
+							<Width>1.4in</Width>
+						</TablixColumn>
+					</TablixColumns>
+
+					<TablixRows>
+						<!-- Header Row -->
+						<TablixRow>
+							<Height>0.35in</Height>
+							<TablixCells>
+								<TablixCell>
+									<CellContents>
+										<Textbox Name="hdrProduct">
+											<Paragraphs>
+												<Paragraph>
+													<TextRuns>
+														<TextRun>
+															<Value>PRODUCT</Value>
+															<Style>
+																<FontWeight>Bold</FontWeight>
+																<FontSize>10pt</FontSize>
+																<Color>White</Color>
+															</Style>
+														</TextRun>
+													</TextRuns>
+												</Paragraph>
+											</Paragraphs>
+											<Style>
+												<BackgroundColor>#34495E</BackgroundColor>
+												<PaddingLeft>10pt</PaddingLeft>
+												<PaddingTop>8pt</PaddingTop>
+												<PaddingBottom>8pt</PaddingBottom>
+											</Style>
+										</Textbox>
+									</CellContents>
+								</TablixCell>
+
+								<TablixCell>
+									<CellContents>
+										<Textbox Name="hdrQty">
+											<Paragraphs>
+												<Paragraph>
+													<TextRuns>
+														<TextRun>
+															<Value>QTY</Value>
+															<Style>
+																<FontWeight>Bold</FontWeight>
+																<FontSize>10pt</FontSize>
+																<Color>White</Color>
+															</Style>
+														</TextRun>
+													</TextRuns>
+													<Style>
+														<TextAlign>Center</TextAlign>
+													</Style>
+												</Paragraph>
+											</Paragraphs>
+											<Style>
+												<BackgroundColor>#34495E</BackgroundColor>
+												<PaddingTop>8pt</PaddingTop>
+												<PaddingBottom>8pt</PaddingBottom>
+											</Style>
+										</Textbox>
+									</CellContents>
+								</TablixCell>
+
+								<TablixCell>
+									<CellContents>
+										<Textbox Name="hdrPrice">
+											<Paragraphs>
+												<Paragraph>
+													<TextRuns>
+														<TextRun>
+															<Value>PRICE</Value>
+															<Style>
+																<FontWeight>Bold</FontWeight>
+																<FontSize>10pt</FontSize>
+																<Color>White</Color>
+															</Style>
+														</TextRun>
+													</TextRuns>
+													<Style>
+														<TextAlign>Right</TextAlign>
+													</Style>
+												</Paragraph>
+											</Paragraphs>
+											<Style>
+												<BackgroundColor>#34495E</BackgroundColor>
+												<PaddingRight>10pt</PaddingRight>
+												<PaddingTop>8pt</PaddingTop>
+												<PaddingBottom>8pt</PaddingBottom>
+											</Style>
+										</Textbox>
+									</CellContents>
+								</TablixCell>
+
+								<TablixCell>
+									<CellContents>
+										<Textbox Name="hdrLineTotal">
+											<Paragraphs>
+												<Paragraph>
+													<TextRuns>
+														<TextRun>
+															<Value>TOTAL</Value>
+															<Style>
+																<FontWeight>Bold</FontWeight>
+																<FontSize>10pt</FontSize>
+																<Color>White</Color>
+															</Style>
+														</TextRun>
+													</TextRuns>
+													<Style>
+														<TextAlign>Right</TextAlign>
+													</Style>
+												</Paragraph>
+											</Paragraphs>
+											<Style>
+												<BackgroundColor>#34495E</BackgroundColor>
+												<PaddingRight>10pt</PaddingRight>
+												<PaddingTop>8pt</PaddingTop>
+												<PaddingBottom>8pt</PaddingBottom>
+											</Style>
+										</Textbox>
+									</CellContents>
+								</TablixCell>
+							</TablixCells>
+						</TablixRow>
+
+						<!-- Detail Row -->
+						<TablixRow>
+							<Height>0.3in</Height>
+							<TablixCells>
+								<TablixCell>
+									<CellContents>
+										<Textbox Name="txtProduct">
+											<Paragraphs>
+												<Paragraph>
+													<TextRuns>
+														<TextRun>
+															<Value>=Fields!ProductName.Value</Value>
+															<Style>
+																<FontSize>10pt</FontSize>
+															</Style>
+														</TextRun>
+													</TextRuns>
+												</Paragraph>
+											</Paragraphs>
+											<Style>
+												<Border>
+													<Style>Solid</Style>
+													<Color>#E0E0E0</Color>
+													<Width>0.5pt</Width>
+												</Border>
+												<PaddingLeft>10pt</PaddingLeft>
+												<PaddingTop>6pt</PaddingTop>
+												<PaddingBottom>6pt</PaddingBottom>
+												<BackgroundColor>=IIf(RowNumber(Nothing) Mod 2 = 0, "#F9F9F9", "White")</BackgroundColor>
+											</Style>
+										</Textbox>
+									</CellContents>
+								</TablixCell>
+
+								<TablixCell>
+									<CellContents>
+										<Textbox Name="txtQty">
+											<Paragraphs>
+												<Paragraph>
+													<TextRuns>
+														<TextRun>
+															<Value>=Fields!Quantity.Value</Value>
+															<Style>
+																<FontSize>10pt</FontSize>
+															</Style>
+														</TextRun>
+													</TextRuns>
+													<Style>
+														<TextAlign>Center</TextAlign>
+													</Style>
+												</Paragraph>
+											</Paragraphs>
+											<Style>
+												<Border>
+													<Style>Solid</Style>
+													<Color>#E0E0E0</Color>
+													<Width>0.5pt</Width>
+												</Border>
+												<PaddingTop>6pt</PaddingTop>
+												<PaddingBottom>6pt</PaddingBottom>
+												<BackgroundColor>=IIf(RowNumber(Nothing) Mod 2 = 0, "#F9F9F9", "White")</BackgroundColor>
+											</Style>
+										</Textbox>
+									</CellContents>
+								</TablixCell>
+
+								<TablixCell>
+									<CellContents>
+										<Textbox Name="txtPrice">
+											<Paragraphs>
+												<Paragraph>
+													<TextRuns>
+														<TextRun>
+															<Value>="৳ " + Format(Fields!Price.Value, "#,##0.00")</Value>
+															<Style>
+																<FontSize>10pt</FontSize>
+															</Style>
+														</TextRun>
+													</TextRuns>
+													<Style>
+														<TextAlign>Right</TextAlign>
+													</Style>
+												</Paragraph>
+											</Paragraphs>
+											<Style>
+												<Border>
+													<Style>Solid</Style>
+													<Color>#E0E0E0</Color>
+													<Width>0.5pt</Width>
+												</Border>
+												<PaddingRight>10pt</PaddingRight>
+												<PaddingTop>6pt</PaddingTop>
+												<PaddingBottom>6pt</PaddingBottom>
+												<BackgroundColor>=IIf(RowNumber(Nothing) Mod 2 = 0, "#F9F9F9", "White")</BackgroundColor>
+											</Style>
+										</Textbox>
+									</CellContents>
+								</TablixCell>
+
+								<TablixCell>
+									<CellContents>
+										<Textbox Name="txtLineTotal">
+											<Paragraphs>
+												<Paragraph>
+													<TextRuns>
+														<TextRun>
+															<Value>="৳ " + Format(Fields!Quantity.Value * Fields!Price.Value, "#,##0.00")</Value>
+															<Style>
+																<FontSize>10pt</FontSize>
+																<FontWeight>Bold</FontWeight>
+															</Style>
+														</TextRun>
+													</TextRuns>
+													<Style>
+														<TextAlign>Right</TextAlign>
+													</Style>
+												</Paragraph>
+											</Paragraphs>
+											<Style>
+												<Border>
+													<Style>Solid</Style>
+													<Color>#E0E0E0</Color>
+													<Width>0.5pt</Width>
+												</Border>
+												<PaddingRight>10pt</PaddingRight>
+												<PaddingTop>6pt</PaddingTop>
+												<PaddingBottom>6pt</PaddingBottom>
+												<BackgroundColor>=IIf(RowNumber(Nothing) Mod 2 = 0, "#F9F9F9", "White")</BackgroundColor>
+											</Style>
+										</Textbox>
+									</CellContents>
+								</TablixCell>
+							</TablixCells>
+						</TablixRow>
+					</TablixRows>
+				</TablixBody>
+
+				<TablixColumnHierarchy>
+					<TablixMembers>
+						<TablixMember />
+						<TablixMember />
+						<TablixMember />
+						<TablixMember />
+					</TablixMembers>
+				</TablixColumnHierarchy>
+
+				<TablixRowHierarchy>
+					<TablixMembers>
+						<TablixMember>
+							<KeepWithGroup>After</KeepWithGroup>
+						</TablixMember>
+						<TablixMember>
+							<Group Name="Details" />
+						</TablixMember>
+					</TablixMembers>
+				</TablixRowHierarchy>
+
+				<DataSetName>DataSet1</DataSetName>
+				<Top>2.4in</Top>
+				<Left>0in</Left>
+				<Height>0.65in</Height>
+				<Width>6.5in</Width>
+			</Tablix>
+
+			<!-- Footer Line -->
+			<Line Name="lineFooter">
+				<Style>
+					<Border>
+						<Style>Solid</Style>
+						<Color>#2C3E50</Color>
+						<Width>2pt</Width>
+					</Border>
+				</Style>
+				<Top>5.8in</Top>
+				<Left>0in</Left>
+				<Height>0in</Height>
+				<Width>6.5in</Width>
+			</Line>
+
+			<!-- Footer Text -->
+			<Textbox Name="txtFooter">
+				<Paragraphs>
+					<Paragraph>
+						<TextRuns>
+							<TextRun>
+								<Value>Thank you for your business!</Value>
+								<Style>
+									<FontSize>9pt</FontSize>
+									<FontStyle>Italic</FontStyle>
+									<Color>#7F8C8D</Color>
+								</Style>
+							</TextRun>
+						</TextRuns>
+						<Style>
+							<TextAlign>Center</TextAlign>
+						</Style>
+					</Paragraph>
+				</Paragraphs>
+				<Top>5.9in</Top>
+				<Left>0in</Left>
+				<Height>0.25in</Height>
+				<Width>6.5in</Width>
+			</Textbox>
+
+		</ReportItems>
+
+		<Height>6.5in</Height>
+	</Body>
+
+	<Width>6.5in</Width>
+
+	<Page>
+		<PageHeight>11in</PageHeight>
+		<PageWidth>8.5in</PageWidth>
+		<LeftMargin>0.5in</LeftMargin>
+		<RightMargin>0.5in</RightMargin>
+		<TopMargin>0.5in</TopMargin>
+		<BottomMargin>0.5in</BottomMargin>
+	</Page>
+
+	<DataSources>
+		<DataSource Name="DataSource1">
+			<ConnectionProperties>
+				<DataProvider>System.Data.DataSet</DataProvider>
+				<ConnectString />
+			</ConnectionProperties>
+			<rd:DataSourceID>DataSource1</rd:DataSourceID>
+		</DataSource>
+	</DataSources>
+
+	<DataSets>
+		<DataSet Name="DataSet1">
+			<Query>
+				<DataSourceName>DataSource1</DataSourceName>
+				<CommandText />
+			</Query>
+			<Fields>
+				<Field Name="CustomerName">
+					<DataField>CustomerName</DataField>
+				</Field>
+				<Field Name="Email">
+					<DataField>Email</DataField>
+				</Field>
+				<Field Name="Phone">
+					<DataField>Phone</DataField>
+				</Field>
+				<Field Name="Address">
+					<DataField>Address</DataField>
+				</Field>
+				<Field Name="InvoiceDate">
+					<DataField>InvoiceDate</DataField>
+				</Field>
+				<Field Name="Total">
+					<DataField>Total</DataField>
+				</Field>
+				<Field Name="ProductName">
+					<DataField>ProductName</DataField>
+				</Field>
+				<Field Name="Quantity">
+					<DataField>Quantity</DataField>
+				</Field>
+				<Field Name="Price">
+					<DataField>Price</DataField>
+				</Field>
+			</Fields>
+		</DataSet>
+	</DataSets>
+
+	<Language>en-US</Language>
+</Report>
